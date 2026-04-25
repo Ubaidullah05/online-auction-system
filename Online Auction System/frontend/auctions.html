@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Auction System - Browse Auctions</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .auctions-header {
+            background-color: var(--light-color);
+            padding: 60px 0;
+            margin-bottom: 50px;
+        }
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 15px 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .filter-group select, .filter-group input {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        .search-box {
+            position: relative;
+        }
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-color);
+        }
+        .search-box input {
+            padding-right: 40px;
+            width: 300px;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            gap: 10px;
+        }
+        .page-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .page-link:hover, .page-link.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">Auction<span>Hub</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="auctions.html" class="active">Auctions</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="login.html" id="login-link">Login</a></li>
+                    <li><a href="register.html" id="register-link">Register</a></li>
+                    <li class="user-menu" style="display: none;">
+                        <a href="profile.html"><i class="fas fa-user"></i> <span id="username-display">User</span></a>
+                        <ul class="dropdown">
+                            <li><a href="my-auctions.html">My Auctions</a></li>
+                            <li><a href="my-bids.html">My Bids</a></li>
+                            <li><a href="logout.html" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="auctions-header">
+        <div class="container">
+            <h1>Browse Auctions</h1>
+            <p>Explore our wide range of items up for auction.</p>
+        </div>
+    </div>
+
+    <section class="auctions-list">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Category:</label>
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="fashion">Fashion</option>
+                        <option value="home">Home & Garden</option>
+                        <option value="collectibles">Collectibles</option>
+                    </select>
+                    
+                    <label>Sort By:</label>
+                    <select id="sort-by">
+                        <option value="newest">Newest First</option>
+                        <option value="ending-soon">Ending Soon</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="Search for items...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <div class="auction-grid" id="auctions-container">
+                <!-- Auction items will be dynamically loaded here -->
+                <!-- Simulated item 1 -->
+                <div class="auction-card">
+                    <div class="auction-img">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" alt="Smart Watch">
+                        <span class="category-tag">Electronics</span>
+                    </div>
+                    <div class="auction-content">
+                        <h3>Premium Smart Watch</h3>
+                        <p class="current-bid">Current Bid: <span>$150.00</span></p>
+                        <p class="time-left">Ends in: <span>02h 45m 10s</span></p>
+                        <a href="auction-details.html?id=1" class="btn btn-outline">Place Bid</a>
+                    </div>
+                </div>
+                <!-- Simulated item 2 -->
+                <div class="auction-card">
+                    <div class="auction-img">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="Headphones">
+                        <span class="category-tag">Audio</span>
+                    </div>
+                    <div class="auction-content">
+                        <h3>Wireless Noise Cancelling Headphones</h3>
+                        <p class="current-bid">Current Bid: <span>$210.00</span></p>
+                        <p class="time-left">Ends in: <span>05h 12m 30s</span></p>
+                        <a href="auction-details.html?id=2" class="btn btn-outline">Place Bid</a>
+                    </div>
+                </div>
+                <!-- Simulated item 3 -->
+                <div class="auction-card">
+                    <div class="auction-img">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="Sneakers">
+                        <span class="category-tag">Fashion</span>
+                    </div>
+                    <div class="auction-content">
+                        <h3>Limited Edition Sneakers</h3>
+                        <p class="current-bid">Current Bid: <span>$325.00</span></p>
+                        <p class="time-left">Ends in: <span>1d 04h 20m</span></p>
+                        <a href="auction-details.html?id=3" class="btn btn-outline">Place Bid</a>
+                    </div>
+                </div>
+                <!-- Simulated item 4 -->
+                <div class="auction-card">
+                    <div class="auction-img">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=400&q=80" alt="Smartphone">
+                        <span class="category-tag">Electronics</span>
+                    </div>
+                    <div class="auction-content">
+                        <h3>Latest Model Smartphone</h3>
+                        <p class="current-bid">Current Bid: <span>$850.00</span></p>
+                        <p class="time-left">Ends in: <span>15h 30m 45s</span></p>
+                        <a href="auction-details.html?id=4" class="btn btn-outline">Place Bid</a>
+                    </div>
+                </div>
+                <!-- Simulated item 5 -->
+                <div class="auction-card">
+                    <div class="auction-img">
+                        <img src="https://images.unsplash.com/photo-1491633715183-0362b7b83260?auto=format&fit=crop&w=400&q=80" alt="Backpack">
+                        <span class="category-tag">Travel</span>
+                    </div>
+                    <div class="auction-content">
+                        <h3>Travel Pro Backpack</h3>
+                        <p class="current-bid">Current Bid: <span>$45.00</span></p>
+                        <p class="time-left">Ends in: <span>2d 10h 15m</span></p>
+                        <a href="auction-details.html?id=5" class="btn btn-outline">Place Bid</a>
+                    </div>
+                </div>
+                <!-- Simulated item 6 -->
+                <div class="auction-card">
+                    <div class="auction-img">
+                        <img src="https://images.unsplash.com/photo-1526170315870-ef684608839d?auto=format&fit=crop&w=400&q=80" alt="Camera">
+                        <span class="category-tag">Photography</span>
+                    </div>
+                    <div class="auction-content">
+                        <h3>Vintage SLR Camera</h3>
+                        <p class="current-bid">Current Bid: <span>$120.00</span></p>
+                        <p class="time-left">Ends in: <span>08h 20m 00s</span></p>
+                        <a href="auction-details.html?id=6" class="btn btn-outline">Place Bid</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <a href="#" class="page-link active">1</a>
+                <a href="#" class="page-link">2</a>
+                <a href="#" class="page-link">3</a>
+                <a href="#" class="page-link"><i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="index.html" class="logo">Auction<span>Hub</span></a>
+                    <p>The premier destination for online auctions. Safe, secure, and transparent.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="auctions.html">Browse Auctions</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="register.html">Become a Seller</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-envelope"></i> support@auctionhub.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AuctionHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Auction System - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">Auction<span>Hub</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="auctions.html">Auctions</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="login.html" id="login-link">Login</a></li>
+                    <li><a href="register.html" id="register-link">Register</a></li>
+                    <li class="user-menu" style="display: none;">
+                        <a href="profile.html"><i class="fas fa-user"></i> <span id="username-display">User</span></a>
+                        <ul class="dropdown">
+                            <li><a href="my-auctions.html">My Auctions</a></li>
+                            <li><a href="my-bids.html">My Bids</a></li>
+                            <li><a href="logout.html" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Find and Bid on Unique Items</h1>
+            <p>Join our community of bidders and sellers. Discover rare finds and great deals.</p>
+            <div class="hero-btns">
+                <a href="auctions.html" class="btn btn-primary">Browse Auctions</a>
+                <a href="register.html" class="btn btn-secondary">Start Selling</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-auctions">
+        <div class="container">
+            <h2 class="section-title">Featured Auctions</h2>
+            <div class="auction-grid" id="featured-auctions-container">
+                <!-- Featured auctions will be dynamically loaded here -->
+                <div class="auction-card">
+                    <div class="auction-img">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" alt="Smart Watch">
+                        <span class="category-tag">Electronics</span>
+                    </div>
+                    <div class="auction-content">
+                        <h3>Premium Smart Watch</h3>
+                        <p class="current-bid">Current Bid: <span>$150.00</span></p>
+                        <p class="time-left">Ends in: <span>02h 45m 10s</span></p>
+                        <a href="auction-details.html?id=1" class="btn btn-outline">Place Bid</a>
+                    </div>
+                </div>
+                <div class="auction-card">
+                    <div class="auction-img">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="Headphones">
+                        <span class="category-tag">Audio</span>
+                    </div>
+                    <div class="auction-content">
+                        <h3>Wireless Noise Cancelling Headphones</h3>
+                        <p class="current-bid">Current Bid: <span>$210.00</span></p>
+                        <p class="time-left">Ends in: <span>05h 12m 30s</span></p>
+                        <a href="auction-details.html?id=2" class="btn btn-outline">Place Bid</a>
+                    </div>
+                </div>
+                <div class="auction-card">
+                    <div class="auction-img">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="Sneakers">
+                        <span class="category-tag">Fashion</span>
+                    </div>
+                    <div class="auction-content">
+                        <h3>Limited Edition Sneakers</h3>
+                        <p class="current-bid">Current Bid: <span>$325.00</span></p>
+                        <p class="time-left">Ends in: <span>1d 04h 20m</span></p>
+                        <a href="auction-details.html?id=3" class="btn btn-outline">Place Bid</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <i class="fas fa-user-plus"></i>
+                    <h3>Create Account</h3>
+                    <p>Register as a bidder or seller to start participating in auctions.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-search"></i>
+                    <h3>Find Items</h3>
+                    <p>Browse through various categories and find items that interest you.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-gavel"></i>
+                    <h3>Place Bids</h3>
+                    <p>Enter your bid amount and compete with other bidders in real-time.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Win & Pay</h3>
+                    <p>If you're the highest bidder, win the item and complete the payment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="index.html" class="logo">Auction<span>Hub</span></a>
+                    <p>The premier destination for online auctions. Safe, secure, and transparent.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="auctions.html">Browse Auctions</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="register.html">Become a Seller</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-envelope"></i> support@auctionhub.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AuctionHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

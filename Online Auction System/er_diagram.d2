@@ -1,0 +1,81 @@
+direction: right
+
+User: {
+  user_id: number {pk}
+  username: varchar {unique}
+  password_hash: varchar
+  email: varchar {unique}
+  full_name: varchar
+  address: varchar
+  phone_number: varchar
+  registration_date: date
+  user_type: varchar
+}
+
+Category: {
+  category_id: number {pk}
+  category_name: varchar {unique}
+  description: varchar
+}
+
+Item: {
+  item_id: number {pk}
+  item_name: varchar
+  description: text
+  starting_bid: number
+  seller_id: number {fk}
+  category_id: number {fk}
+  upload_date: date
+  image_url: varchar
+}
+
+Auction: {
+  auction_id: number {pk}
+  item_id: number {unique, fk}
+  start_time: datetime
+  end_time: datetime
+  current_bid: number
+  highest_bidder_id: number {fk}
+  status: varchar
+}
+
+Bid: {
+  bid_id: number {pk}
+  auction_id: number {fk}
+  bidder_id: number {fk}
+  bid_amount: number
+  bid_time: datetime
+}
+
+Payment: {
+  payment_id: number {pk}
+  auction_id: number {unique, fk}
+  buyer_id: number {fk}
+  seller_id: number {fk}
+  amount: number
+  payment_date: date
+  status: varchar
+}
+
+Review: {
+  review_id: number {pk}
+  auction_id: number {fk}
+  reviewer_id: number {fk}
+  reviewed_user_id: number {fk}
+  rating: number
+  comment_text: varchar
+  review_date: date
+}
+
+User.user_id -- Item.seller_id
+Category.category_id -- Item.category_id
+Item.item_id -- Auction.item_id
+User.user_id -- Auction.highest_bidder_id
+Auction.auction_id -- Bid.auction_id
+User.user_id -- Bid.bidder_id
+Auction.auction_id -- Payment.auction_id
+User.user_id -- Payment.buyer_id
+User.user_id -- Payment.seller_id
+Auction.auction_id -- Review.auction_id
+User.user_id -- Review.reviewer_id
+User.user_id -- Review.reviewed_user_id

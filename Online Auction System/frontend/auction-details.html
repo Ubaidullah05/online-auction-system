@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auction Details - Online Auction System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .auction-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        .auction-gallery img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .auction-info h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        .auction-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            color: var(--gray-color);
+            font-size: 14px;
+        }
+        .auction-meta span i {
+            margin-right: 5px;
+            color: var(--primary-color);
+        }
+        .bid-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .current-bid-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .current-bid-box h4 {
+            font-size: 18px;
+            color: var(--gray-color);
+        }
+        .current-bid-box .price {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        .bid-form {
+            display: flex;
+            gap: 15px;
+        }
+        .bid-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .bid-form .btn {
+            flex: 1;
+        }
+        .auction-description {
+            margin-bottom: 40px;
+        }
+        .auction-description h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        .auction-description p {
+            color: #555;
+            line-height: 1.8;
+        }
+        .bid-history h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .bid-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .bid-table th, .bid-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .bid-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        .seller-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .seller-details h5 {
+            font-size: 16px;
+            margin-bottom: 2px;
+        }
+        .seller-details p {
+            font-size: 13px;
+            color: var(--gray-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">Auction<span>Hub</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="auctions.html">Auctions</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="login.html" id="login-link">Login</a></li>
+                    <li><a href="register.html" id="register-link">Register</a></li>
+                    <li class="user-menu" style="display: none;">
+                        <a href="profile.html"><i class="fas fa-user"></i> <span id="username-display">User</span></a>
+                        <ul class="dropdown">
+                            <li><a href="my-auctions.html">My Auctions</a></li>
+                            <li><a href="my-bids.html">My Bids</a></li>
+                            <li><a href="logout.html" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container" style="padding-top: 50px;">
+        <div class="auction-detail-grid">
+            <div class="auction-gallery">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" alt="Product Image">
+            </div>
+            <div class="auction-info">
+                <h1>Premium Smart Watch - Series 7</h1>
+                <div class="auction-meta">
+                    <span><i class="fas fa-tag"></i> Electronics</span>
+                    <span><i class="fas fa-clock"></i> Ends in 02h 45m 10s</span>
+                    <span><i class="fas fa-gavel"></i> 12 Bids</span>
+                </div>
+                
+                <div class="bid-section">
+                    <div class="current-bid-box">
+                        <h4>Current Bid</h4>
+                        <span class="price">$150.00</span>
+                    </div>
+                    <form class="bid-form" id="place-bid-form">
+                        <input type="number" placeholder="Enter bid amount" min="151" required>
+                        <button type="submit" class="btn btn-primary">Place Bid</button>
+                    </form>
+                    <p style="margin-top: 15px; font-size: 13px; color: var(--gray-color);">
+                        Minimum bid: $151.00. By placing a bid, you agree to our terms and conditions.
+                    </p>
+                </div>
+
+                <div class="seller-info">
+                    <div class="seller-avatar">JD</div>
+                    <div class="seller-details">
+                        <h5>John Doe</h5>
+                        <p>Member since Jan 2024 | <i class="fas fa-star" style="color: #f1c40f;"></i> 4.8 (120 reviews)</p>
+                    </div>
+                    <a href="#" class="btn btn-outline" style="margin-left: auto; padding: 8px 15px; font-size: 13px;">Contact Seller</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="auction-description">
+            <h3>Product Description</h3>
+            <p>
+                The Premium Smart Watch Series 7 is the most durable Apple Watch ever built, with an even more crack-resistant front crystal. Advanced features let you measure your blood oxygen level, take an ECG anytime, and access mindfulness and sleep tracking apps. You can also track dozens of workouts, including new tai chi and pilates.
+            </p>
+            <p style="margin-top: 15px;">
+                This item is in mint condition, original packaging included. Only used for 2 weeks. Battery health is at 100%. Comes with the original charging cable and an extra silicone band in midnight blue.
+            </p>
+        </div>
+
+        <div class="bid-history">
+            <h3>Bid History</h3>
+            <table class="bid-table">
+                <thead>
+                    <tr>
+                        <th>Bidder</th>
+                        <th>Bid Amount</th>
+                        <th>Bid Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>AliceSmith</td>
+                        <td>$150.00</td>
+                        <td>2026-04-07 14:30:22</td>
+                        <td><span style="color: var(--secondary-color); font-weight: 600;">Highest</span></td>
+                    </tr>
+                    <tr>
+                        <td>BobJones</td>
+                        <td>$145.00</td>
+                        <td>2026-04-07 13:15:10</td>
+                        <td>Outbid</td>
+                    </tr>
+                    <tr>
+                        <td>CharlieBrown</td>
+                        <td>$130.00</td>
+                        <td>2026-04-07 11:45:00</td>
+                        <td>Outbid</td>
+                    </tr>
+                    <tr>
+                        <td>DavidWilson</td>
+                        <td>$110.00</td>
+                        <td>2026-04-07 09:20:33</td>
+                        <td>Outbid</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="index.html" class="logo">Auction<span>Hub</span></a>
+                    <p>The premier destination for online auctions. Safe, secure, and transparent.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="auctions.html">Browse Auctions</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="register.html">Become a Seller</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-envelope"></i> support@auctionhub.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AuctionHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('place-bid-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = JSON.parse(localStorage.getItem('auctionUser'));
+            if (!user || !user.isLoggedIn) {
+                alert('Please login to place a bid.');
+                window.location.href = 'login.html';
+                return;
+            }
+            alert('Bid placed successfully! (Simulated)');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List New Item - Online Auction System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .create-auction-container {
+            max-width: 800px;
+            margin: 60px auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        .create-auction-container h2 {
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-family: inherit;
+        }
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        .image-upload-box {
+            border: 2px dashed var(--border-color);
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .image-upload-box:hover {
+            border-color: var(--primary-color);
+            background-color: #f0f7ff;
+        }
+        .image-upload-box i {
+            font-size: 40px;
+            color: var(--gray-color);
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="index.html" class="logo">Auction<span>Hub</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="auctions.html">Auctions</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li class="user-menu">
+                        <a href="profile.html"><i class="fas fa-user"></i> <span id="username-display">User</span></a>
+                        <ul class="dropdown">
+                            <li><a href="my-auctions.html">My Auctions</a></li>
+                            <li><a href="my-bids.html">My Bids</a></li>
+                            <li><a href="logout.html" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="create-auction-container">
+            <h2>List New Item for Auction</h2>
+            <form id="create-auction-form">
+                <div class="form-group">
+                    <label for="item-name">Item Name</label>
+                    <input type="text" id="item-name" placeholder="e.g. Vintage Camera, Smart Watch" required>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="1">Electronics</option>
+                            <option value="2">Fashion</option>
+                            <option value="3">Home & Garden</option>
+                            <option value="4">Collectibles</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="starting-bid">Starting Bid ($)</label>
+                        <input type="number" id="starting-bid" placeholder="0.00" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="start-date">Start Date</label>
+                        <input type="datetime-local" id="start-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="end-date">End Date</label>
+                        <input type="datetime-local" id="end-date" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Item Description</label>
+                    <textarea id="description" rows="5" placeholder="Describe your item in detail..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Item Images</label>
+                    <div class="image-upload-box">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click or drag images here to upload</p>
+                        <input type="file" id="item-image" style="display: none;" accept="image/*">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 2;">List Item Now</button>
+                    <a href="my-auctions.html" class="btn btn-outline" style="flex: 1;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 AuctionHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('create-auction-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Item listed successfully! (Simulated)');
+            window.location.href = 'my-auctions.html';
+        });
+    </script>
+</body>
+</html>
